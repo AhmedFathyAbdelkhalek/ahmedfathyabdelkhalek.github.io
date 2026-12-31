@@ -4050,6 +4050,54 @@ body.is-preload #intro:not(.hidden)+#header+#nav {
 	border-top-width: 0;
 }
 
+/* Use a consistent, centred crop for portfolio thumbnails. */
+#main>.posts>article .image.fit img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: center;
+}
+
+@media screen and (min-width: 737px) {
+	#main>.posts>article {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Let shorter headers absorb the extra space above the photo. */
+	#main>.posts>article>header {
+		flex-grow: 1;
+	}
+
+	#main>.posts>article>header>:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Match the width lost to the right column's 2px divider. */
+	#main>.posts>article:nth-child(odd)>.image.fit {
+		width: calc(100% - 2px);
+		align-self: center;
+	}
+
+	#main>.posts>article>.actions {
+		margin-top: auto;
+	}
+}
+
+/* Complete the dividers beside an unpaired post in the two-column layout. */
+@media screen and (min-width: 737px) {
+	#main>.posts:has(>article:last-child:nth-child(odd))::after {
+		content: "";
+		width: 50%;
+		border-left: 2px solid #eeeeee;
+	}
+
+	#main>.posts:has(>article:last-child:nth-child(odd):not(:first-child))::after {
+		border-top: 2px solid #eeeeee;
+	}
+}
+
 @media screen and (max-width: 980px) {
 
 	#main>.posts>* {
